@@ -1,0 +1,36 @@
+# Model weights and training state (too large for git; share via Hugging Face / releases)
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.gguf
+*.onnx
+*.sft
+
+# Full datasets and archives
+*.zip
+*.tar
+*.tar.gz
+*.7z
+datasets/**/full/
+
+# ai-toolkit / training artifacts
+loss_log.db
+*.db
+.job_config.json
+.job_pid
+pid.txt
+log.txt
+logs/
+samples/.thumbs/
+samples/.tmp/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+__pycache__/
+*.pyc
