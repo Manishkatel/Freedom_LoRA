@@ -1,0 +1,23 @@
+Freedom LoRA (ppe_lora_v4) training stats
+=========================================
+GPU log: gpu_v4.csv (nvidia-smi log, not included) (6748 samples, 2026/11/26 22:47:58.738 to 2026/11/27 00:41:36.098, ~1 s interval)
+Peak memory.used: 13249 MiB (12.94 GiB) of 24564 MiB
+Samples with util > 50% (training): 732 (10.8% of samples)
+Mean GPU utilization while training (util > 50%): 80.2 %
+Mean power draw while training (util > 50%): 234.8 W
+Mean power draw over the whole log: 98.9 W
+Peak power draw: 440.7 W
+Mean memory.used while training (util > 50%): 10383 MiB
+
+Note: during most of the run the GPU sat at 10-30 % utilization, so util > 50 % covers only a small
+fraction of the training time. Alternative window = samples with the model in memory (memory.used > 5000 MiB):
+  6172 samples, 2026/11/26 22:48:59.210 to 2026/11/27 00:32:55.206
+  mean GPU utilization 30.4 %, mean power 107.5 W
+
+Final LoRA: output/ppe_lora_v4/ppe_lora_v4.safetensors
+File size: 185717696 bytes (177.1 MiB)
+Tensors: 2364
+Trainable parameters (sum of numel of all tensors): 92,683,028
+
+Training time (from ai-toolkit log): 1:35:12 for 3000 steps (1.90 s/step)
+Dataset: 160 images, 4 classes (welding helmet, respirator, ear muff headset, safety harness)
