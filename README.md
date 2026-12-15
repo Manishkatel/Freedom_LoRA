@@ -241,6 +241,9 @@ Freedom LoRA draws the right gear most often, at the cost and speed of plain SDX
 per image. The larger models still make cleaner scenes with fewer broken tools, which is the main thing left to
 improve.
 
+**More evaluation is yet to be done.** These results come from one run of 32 prompts with a single seed and an AI
+rater. Further evaluation is planned, including more prompts and seeds, human ratings, and more varied job-site scenes.
+
 The LoRA weights are not included in this repository because of GitHub's 100 MB file limit.
 
 ## Citation
