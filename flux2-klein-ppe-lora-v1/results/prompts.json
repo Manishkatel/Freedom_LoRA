@@ -1,0 +1,62 @@
+{
+  "workflow": "ppe_lora_flux2_klein_generation.json",
+  "model": "flux-2-klein-base-4b-fp8.safetensors",
+  "lora": "ppe_lora_flux.safetensors",
+  "lora_strength": 0.7,
+  "steps": 20,
+  "cfg": 5,
+  "sampler": "euler",
+  "size": "1024x1024",
+  "samples": [
+    {
+      "file": "01_welding_helmet_product.png",
+      "seed": 1001,
+      "prompt": "PPE1000, welding helmet, matte black hood with dark filter lens window, grey ratchet headgear, front three-quarter view, centered on white background, even bright lighting"
+    },
+    {
+      "file": "02_welding_helmet_worn.png",
+      "seed": 1002,
+      "prompt": "PPE1000, welding helmet lowered over the face, black hood with dark filter lens, worker in brown coveralls welding a steel beam, leather welding gloves, sparks, side view, fabrication workshop, warm arc glow"
+    },
+    {
+      "file": "03_respirator_product.png",
+      "seed": 1003,
+      "prompt": "PPE1000, a full-face respirator, centered front view, clear wide visor with steel rim, dark grey inner nose cup, central grilled exhalation valve, two round perforated filters with red stripes, white background, soft lighting"
+    },
+    {
+      "file": "04_respirator_worn.png",
+      "seed": 1004,
+      "prompt": "PPE1000, a full-face respirator worn by a worker, clear visor sealed around the face, two round filters with red stripes at the chin, black head straps, white disposable coveralls, sanding drywall, front three-quarter view, building interior, window light"
+    },
+    {
+      "file": "05_ear_muffs_product.png",
+      "seed": 1005,
+      "prompt": "PPE1000, ear muff headset, front view looking into both black leather cushions, yellow cup shells, wide black textured headband with chrome side wires, centered on white background, even bright lighting"
+    },
+    {
+      "file": "06_ear_muffs_worn.png",
+      "seed": 1006,
+      "prompt": "PPE1000, ear muff headset worn over both ears, red cup shells, black padded headband across the top of the head, worker in grey work shirt and safety glasses using a circular saw, side view, timber-framed building interior, window light"
+    },
+    {
+      "file": "07_safety_harness_product.png",
+      "seed": 1007,
+      "prompt": "PPE1000, safety harness laid out front view, orange webbing with black borders, chest strap with metal buckle, central quick-connect clasp, grey back pad, two looped leg straps, plain white background"
+    },
+    {
+      "file": "08_safety_harness_worn.png",
+      "seed": 1008,
+      "prompt": "PPE1000, safety harness worn by a construction worker, blue webbing with black borders, chest strap, leg loops around both thighs, lanyard clipped to scaffold, white hard hat, grey t-shirt, work trousers, full body, front view, overcast daylight"
+    },
+    {
+      "file": "09_leg_protection_product.png",
+      "seed": 1009,
+      "prompt": "PPE1000, leg protection guard, upright side profile of black knee-to-shin armor, visible inner mesh padding and black backing, metal square buckles on straps, silver rivets, plain white background, even lighting"
+    },
+    {
+      "file": "10_leg_protection_worn.png",
+      "seed": 1010,
+      "prompt": "PPE1000, leg protection guards strapped over both knees and shins, glossy orange hard shells with hinged kneecap plates, worker kneeling on concrete tying rebar, navy work trousers, work boots, hi-vis vest, outdoor construction site, bright sunlight"
+    }
+  ]
+}
