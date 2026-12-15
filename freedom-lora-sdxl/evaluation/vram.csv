@@ -1,0 +1,5 @@
+model,n_images_run,baseline_used_mb,peak_used_mb,peak_minus_baseline_mb,nvidia_smi_samples,old_model,old_peak_used_mb,old_peak_minus_baseline_mb
+sdxl_base,8,1261,10625,9364,87,sdxl_base,10761,9408
+freedom_lora,32,1249,10629,9380,311,sdxl_lora3,10733,9382
+flux2_klein_4b,8,1251,19167,17916,197,flux2_klein_4b,19275,17908
+qwen_image_edit,8,1247,23857,22610,853,qwen_image_edit,23806,22424
