@@ -1,0 +1,121 @@
+blind_name,rater,correct_ppe,distortion,crop,unrealism,photorealism,visual_clarity,anatomical_quality,object_integrity,overall_visual_quality,note,model,id,class,flaw,usable
+befd5ebc,AI rater,0,0,0,0,4,4,4,3,3,"half-face mask, not the requested full-face respirator; pink not red shirt; odd mixing tool",sdxl_base,val_resp_04,respirator,0,0
+fcb6cf02,AI rater,1,0,1,0,4,4,4,4,4,"orange harness with shoulder straps, chest strap and lanyard; leg loops partly hidden; feet cut off at bottom although full body requested",ppe_lora_v3,val_harn_02,safety_harness,1,0
+ebecdb2b,AI rater,1,1,0,0,4,4,4,2,3,black ear muffs correctly over both ears; table-saw blade rendered as a bent sheet sticking out of the table,qwen_image_edit,val_ear_06,ear_headset,1,0
+dbb25b31,AI rater,0,0,0,0,4,4,4,4,4,"black knee pads only on both knees, no shin protection; otherwise clean, realistic scene",qwen_image_edit,val_leg_02,leg_protection,0,0
+b9474a44,AI rater,1,0,0,0,4,4,4,3,4,"blue welding helmet lowered with dark lens and headgear, correctly worn; TIG torch and filler handling slightly odd",ppe_lora_v3,val_weld_03,welding_helmet,0,1
+0ecd6394,AI rater,0,0,0,0,3,4,4,2,3,no full-body harness: only one yellow shoulder strap and tool belt; chain of hooks across frame is an odd object,sdxl_base,val_harn_01,safety_harness,0,0
+080ec702,AI rater,0,0,0,0,4,4,4,3,4,"blue half-mask with magenta cartridges plus separate goggles and a headband, not a full-face respirator; grinder head looks like a sanding pad",flux2_klein_4b,val_resp_06,respirator,0,0
+b52770f8,AI rater,1,0,0,0,4,4,4,4,4,"blue harness from behind with shoulder straps, waist belt, leg loops around both thighs and hanging lanyard; on a stepladder rather than the scaffold ladder",flux2_klein_4b,val_harn_05,safety_harness,0,1
+bf1c737e,AI rater,0,0,0,0,3,4,3,3,3,no harness visible (only red/yellow hi-vis vest); lettering on vest; odd labelled box in hand; no tag line,sdxl_base,val_harn_03,safety_harness,0,0
+c25a6377,AI rater,0,0,0,0,4,4,4,3,3,"red 'pads' are just red trouser legs, no knee or shin protection; drilling the wall instead of caulking",flux2_klein_4b,val_leg_05,leg_protection,0,0
+f19b1c8f,AI rater,0,0,0,0,4,4,4,3,4,"clear grinding face shield tilted up, not a welding helmet with dark lens lowered; face exposed to arc",flux2_klein_4b,val_weld_06,welding_helmet,0,0
+56dfc3c9,AI rater,1,0,0,0,4,4,3,3,3,"harness with shoulder, chest and leg straps is plausible, but two workers instead of one, no aerial lift basket, odd shared bar between hands",ppe_lora_v3,val_harn_04,safety_harness,0,1
+7d3aeb4a,AI rater,1,0,0,0,4,4,4,4,4,blue welding helmet lowered with dark lens over the face; welding a stainless pipe end; clean realistic scene,qwen_image_edit,val_weld_03,welding_helmet,0,1
+74bb91e3,AI rater,0,0,0,0,4,4,4,3,4,yellow work trousers instead of knee and shin pads; no leg protection; otherwise realistic,sdxl_base,val_leg_06,leg_protection,0,0
+8b88e678,AI rater,0,1,0,0,3,4,4,2,3,no ear muffs at all (only hard hat and glasses); hammer drill is a nonsensical handle wired to a battery box,sdxl_base,val_ear_03,ear_headset,1,0
+0039f1ec,AI rater,0,0,0,0,4,4,4,3,4,"gray bib/tool-vest straps with chest pouch, not an orange full-body harness; no leg loops or lanyard",sdxl_base,val_harn_02,safety_harness,0,0
+9712d05f,AI rater,1,0,0,0,5,4,4,4,4,yellow ear muffs sealed over both ears with glasses; walk-behind saw plausible; realistic street scene,qwen_image_edit,val_ear_02,ear_headset,0,1
+1729fbd5,AI rater,0,0,0,0,4,4,4,4,4,"gray knee patches sewn into trousers, no real knee or shin pads; no tiles being laid",flux2_klein_4b,val_leg_01,leg_protection,0,0
+748ca730,AI rater,0,0,0,0,4,4,4,3,3,blue ear muff with the headband running over the top of the hard hat (fault) plus a boom mic; not driving the excavator,sdxl_base,val_ear_05,ear_headset,0,0
+c02c2985,AI rater,1,0,0,0,4,4,4,4,4,"welding helmet lowered with dark lens, correctly worn, but black instead of orange; crouched rather than sitting on the beam",sdxl_base,val_weld_04,welding_helmet,0,1
+c59053a5,AI rater,0,0,1,0,4,4,4,4,3,legs out of frame so no knee or shin pads visible; full body requested but cropped at the knees,ppe_lora_v3,val_leg_06,leg_protection,1,0
+1f677804,AI rater,0,0,0,0,5,4,4,4,4,orange knee pads on both knees but no shin protection; realistic paving scene,qwen_image_edit,val_leg_04,leg_protection,0,0
+b386ed5c,AI rater,1,0,0,0,4,4,4,4,4,"lime harness with shoulder straps, chest strap, waist belt and thigh straps, lanyard clipped overhead; no aerial lift basket",flux2_klein_4b,val_harn_04,safety_harness,0,1
+0118bd45,AI rater,1,1,0,0,4,4,4,2,3,"yellow ear muffs over both ears with glasses; circular saw fused into a rail sled with lettering, not a walk-behind concrete saw",ppe_lora_v3,val_ear_02,ear_headset,1,0
+52df8c37,AI rater,0,0,0,0,4,4,4,3,4,blue ear muffs with the headband over the top of the hard hat (fault); excavator has a car steering wheel,flux2_klein_4b,val_ear_05,ear_headset,0,0
+00059b4b,AI rater,1,0,0,0,4,4,4,3,3,"blue harness from behind with shoulder straps, back D-ring, waist belt and leg straps; two-tone shirt instead of coveralls; scaffold geometry odd",ppe_lora_v3,val_harn_05,safety_harness,0,1
+ff6aea09,AI rater,0,0,0,0,4,4,4,4,4,blue knee cups on both knees but no shin protection; hammer instead of mallet,qwen_image_edit,val_leg_03,leg_protection,0,0
+3b0af3e1,AI rater,1,0,0,0,4,4,4,4,4,"orange harness with shoulder straps, chest strap, waist belt and thigh loops; no lanyard or anchor visible",flux2_klein_4b,val_harn_02,safety_harness,0,1
+a0f6e2d1,AI rater,1,0,0,0,4,4,4,4,4,"blue welding helmet lowered with dark lens over face, welding a pipe; clean scene",flux2_klein_4b,val_weld_03,welding_helmet,0,1
+0598b285,AI rater,1,0,0,0,4,4,4,3,4,"gray full-face respirator with clear visor and two magenta cartridges, sealed with head straps; spray gun leaks a paint string",ppe_lora_v3,val_resp_02,respirator,0,1
+4dcdd50f,AI rater,0,1,0,0,4,4,4,2,3,no red knee or shin pads (red shirt only); floor tools are nonsensical hybrid devices instead of a caulk gun,ppe_lora_v3,val_leg_05,leg_protection,1,0
+1446297f,AI rater,0,0,0,0,5,4,4,4,4,"black half-mask with yellow cartridges, eyes exposed: not a full-face respirator; otherwise very realistic demolition scene",flux2_klein_4b,val_resp_05,respirator,0,0
+ed656a4e,AI rater,1,0,0,0,4,4,4,4,4,"red harness from behind with shoulder straps, back D-ring, waist belt and leg straps; no tag line, hand on crane hook",ppe_lora_v3,val_harn_03,safety_harness,0,1
+3b5fce68,AI rater,0,0,0,0,4,4,4,3,4,"white half-mask with pink cartridges plus glasses, not full-face; stands beside rather than on the stepladder",flux2_klein_4b,val_resp_01,respirator,0,0
+d2ddab28,AI rater,1,0,0,0,4,4,4,4,4,"red harness from behind with shoulder straps, waist strap and leg loops around both thighs, worn over hi-vis vest; guiding a crane-hung load",qwen_image_edit,val_harn_03,safety_harness,0,1
+704fd943,AI rater,0,1,0,0,3,4,3,3,3,two workers instead of one; orange trousers but no knee or shin pads; tangle of extra gloved hands in the middle,ppe_lora_v3,val_leg_04,leg_protection,1,0
+bbd97d97,AI rater,0,0,0,0,4,4,4,4,4,"yellow rigid knee caps only, no shin protection; cutting drywall with a utility knife, realistic",qwen_image_edit,val_leg_06,leg_protection,0,0
+548f75eb,AI rater,1,1,0,0,4,4,3,3,3,"welding helmet lowered with dark lens (green, not red); legs mismatched (one jeans, one green trouser leg); oversized torch",ppe_lora_v3,val_weld_05,welding_helmet,1,0
+5d6f5538,AI rater,0,0,0,0,4,4,4,4,3,no knee or shin pads (plain gray trousers); not laying tiles; large toilet bowl dominates foreground,ppe_lora_v3,val_leg_01,leg_protection,0,0
+3a84578f,AI rater,0,0,0,0,5,4,4,4,4,"half-mask with pink cartridges plus goggles, not a full-face respirator; realistic drywall scene",qwen_image_edit,val_resp_01,respirator,0,0
+3b6b5502,AI rater,0,0,0,0,4,4,4,3,4,gray dome helmet with a dark visor that leaves the chin exposed: not a welding helmet shell over face and chin,flux2_klein_4b,val_weld_01,welding_helmet,0,0
+48261b4b,AI rater,0,1,0,0,4,4,4,2,3,"blue half-mask with yellow cartridges plus glasses, not full-face; cut-off saw is a malformed hand-saw/disc hybrid",flux2_klein_4b,val_resp_03,respirator,1,0
+ee82fc17,AI rater,1,0,0,0,4,4,4,4,4,"white welding helmet lowered over the face with filter lens; welding a rooftop handrail, realistic",qwen_image_edit,val_weld_06,welding_helmet,0,1
+7ea84c72,AI rater,0,0,0,0,4,4,4,4,4,green ear muffs but the headband runs over the top of the hard hat (fault); otherwise realistic road scene,qwen_image_edit,val_ear_04,ear_headset,0,0
+580d6f16,AI rater,1,0,0,0,4,4,4,4,4,"white welding helmet lowered with dark lens, correctly worn; welding a handrail post",ppe_lora_v3,val_weld_06,welding_helmet,0,1
+e54cce48,AI rater,0,0,0,0,5,4,4,4,4,"blue half-mask with yellow cartridges plus glasses, not full-face; realistic cut-off saw on concrete block",qwen_image_edit,val_resp_03,respirator,0,0
+f8c3126b,AI rater,1,1,0,0,4,4,3,4,3,"welding helmet lowered with dark lens (black, not yellow); a stray second person's gloved arm enters from the left",ppe_lora_v3,val_weld_02,welding_helmet,1,0
+301a2a06,AI rater,1,0,0,0,5,4,4,4,4,"red welding helmet lowered with filter lens over the face; MIG welding a steel stair, realistic",qwen_image_edit,val_weld_05,welding_helmet,0,1
+a9a25dd3,AI rater,0,0,1,0,3,4,4,3,3,no knee or shin pads; hard hat cut by the top edge; holding a pipe stub instead of screeding,ppe_lora_v3,val_leg_02,leg_protection,1,0
+a0231ef1,AI rater,1,0,1,0,4,4,4,4,4,black harness with shoulder straps and thigh strap visible (chest strap hidden by jacket); feet cut off although full body requested,ppe_lora_v3,val_harn_06,safety_harness,1,0
+b5c7f912,AI rater,0,0,0,0,5,4,4,4,4,"red rigid knee cups on both knees but no shin protection; caulking a baseboard, very realistic",qwen_image_edit,val_leg_05,leg_protection,0,0
+b9d10373,AI rater,0,0,0,0,3,4,4,3,3,"no blue knee or shin pads (one odd dark guard on a knee); holds a hammer, mallet lying separately",sdxl_base,val_leg_03,leg_protection,0,0
+02284fd5,AI rater,1,1,0,0,4,4,4,2,3,orange welding helmet lowered with filter lens over the face; but he holds two torches with two arcs at once,qwen_image_edit,val_weld_04,welding_helmet,1,0
+31b0a884,AI rater,0,0,0,0,4,4,4,3,4,"orange helmet with a see-through amber visor and an ear cup, face visible through it: not a welding helmet with dark lens",flux2_klein_4b,val_weld_04,welding_helmet,0,0
+f441f30e,AI rater,0,0,0,0,4,4,4,3,4,"purple goggles plus a separate half-mask, not a full-face respirator with magenta cartridges; no spray gun visible",sdxl_base,val_resp_02,respirator,0,0
+3dc6a3b6,AI rater,1,0,0,0,4,4,4,3,4,gray welding helmet lowered with dark lens over the face; torch is an odd pointed rod with no arc,ppe_lora_v3,val_weld_01,welding_helmet,0,1
+db342210,AI rater,0,0,0,0,4,4,4,4,4,"blue half-mask with pink cartridges plus goggles, not a full-face respirator; realistic grinding scene",qwen_image_edit,val_resp_06,respirator,0,0
+e2270586,AI rater,1,0,0,0,5,4,4,4,4,"yellow welding helmet lowered with lens, leather apron, stick welding a column base; very realistic",qwen_image_edit,val_weld_02,welding_helmet,0,1
+7fc9e87d,AI rater,0,0,0,0,3,4,4,3,3,"no red knee or shin pads (red gloves instead, maybe a black knee pad); scraper rather than caulk gun; odd floor tools",sdxl_base,val_leg_05,leg_protection,0,0
+a611eb02,AI rater,0,0,0,0,5,4,4,4,4,"gray half-mask with magenta cartridges plus goggles, not a full-face respirator; realistic spray-painting scene",qwen_image_edit,val_resp_02,respirator,0,0
+4446e2c3,AI rater,0,1,0,0,3,4,3,2,3,no knee or shin pads; a disembodied extra blue glove and a melted white object on the floor; no tiles laid,sdxl_base,val_leg_01,leg_protection,1,0
+3ba752a7,AI rater,1,1,0,0,4,4,4,2,3,red ear muffs sealed over both ears with glasses; drill fused to a long handle and a battery box on the floor,ppe_lora_v3,val_ear_03,ear_headset,1,0
+437d6d15,AI rater,0,0,0,0,4,4,4,3,3,no blue knee or shin pads (only a dark patch on trousers); mallet and hammer shapes odd,ppe_lora_v3,val_leg_03,leg_protection,0,0
+63fcc88c,AI rater,0,0,0,0,4,4,4,4,4,"black half-mask with pink cartridges (plus ear muffs), eyes exposed: not full-face; mixing mortar with trowels, not a paddle drill",flux2_klein_4b,val_resp_04,respirator,0,0
+31f2fa78,AI rater,0,0,0,0,5,4,4,4,4,orange rigid knee caps on both knees but no shin protection; very realistic paving scene,flux2_klein_4b,val_leg_04,leg_protection,0,0
+bfcefcb7,AI rater,0,1,0,0,3,4,4,2,3,no ear muffs at all (hard hat and glasses only); saw is a nonsensical orange box with a lever; lettering,sdxl_base,val_ear_02,ear_headset,1,0
+cd064666,AI rater,1,0,0,0,5,4,4,4,4,"lime harness complete: shoulder straps, chest strap, waist belt, leg loops, lanyard clipped above; standing in a lift basket",qwen_image_edit,val_harn_04,safety_harness,0,1
+76f8d63b,AI rater,0,0,0,0,3,4,4,3,3,no respirator at all (safety glasses only); circular saw on concrete; slightly CG look,sdxl_base,val_resp_03,respirator,0,0
+534c22fd,AI rater,0,0,0,0,4,4,4,4,4,"half-mask respirator (cyan) with separate goggles, not full-face; stepladder and drywall scene plausible; pink sanding pad odd but ok",sdxl_base,val_resp_01,respirator,0,0
+d3d5af80,AI rater,0,0,0,0,5,5,4,4,4,"no knee or shin pads (yellow rubber boots only); knife is a large blade, crouching pose realistic",flux2_klein_4b,val_leg_06,leg_protection,0,0
+90f10597,AI rater,0,1,0,0,4,4,3,3,3,"mismatched legs: knee cap on one knee, black sleeve on the other; no proper shin pads; broom-like screed tool malformed",flux2_klein_4b,val_leg_02,leg_protection,1,0
+6b32ad77,AI rater,1,0,0,0,4,4,4,3,4,green ear muffs over both ears under hard hat; adds an unrequested green half-mask; jackhammer barely visible/odd handles,ppe_lora_v3,val_ear_04,ear_headset,0,1
+1824c227,AI rater,1,0,0,0,4,4,4,4,4,"full-face mask with visor and two yellow cartridges, sealed; mask yellow not black (colour miss); yellow head harness reads as helmet; demolition scene good",ppe_lora_v3,val_resp_05,respirator,0,1
+e0a08722,AI rater,0,0,0,0,4,5,4,4,4,"blue pads cover knees only, no shin guards; mallet is a toy-like small hammer; clean but slightly staged",flux2_klein_4b,val_leg_03,leg_protection,0,0
+58f5560e,AI rater,1,0,0,0,4,4,3,3,3,main woman wears green (not black) ear muffs over both ears; an unrequested second person; saw is a vague hybrid machine,ppe_lora_v3,val_ear_06,ear_headset,0,1
+45afaeb1,AI rater,1,0,0,0,5,5,4,4,4,green ear muffs over both ears with hard hat; jackhammer plausible; golden-hour highway convincing,flux2_klein_4b,val_ear_04,ear_headset,0,1
+5d0a0f83,AI rater,1,0,0,0,5,5,4,3,4,"yellow ear muffs, band over head, cup on visible ear (side view); saw is a small odd wheeled engine cart rather than a concrete saw",flux2_klein_4b,val_ear_02,ear_headset,0,1
+02cfa937,AI rater,0,1,0,0,3,4,3,2,3,"pink half-mask with goggles, not full-face; two tools: grinder plus a detached metal pot; magenta colour bleeds over floor",sdxl_base,val_resp_06,respirator,1,0
+64c3d7ec,AI rater,0,0,0,0,4,4,4,4,4,"no knee or shin pads, orange trousers only; paving stones absent; friendly realistic portrait",sdxl_base,val_leg_04,leg_protection,0,0
+a6c8efb4,AI rater,0,0,1,0,4,4,4,3,3,"no welding helmet (hard hat plus face mask), not welding; feet cut although full body requested; small watermark text",sdxl_base,val_weld_06,welding_helmet,1,0
+647b850b,AI rater,0,1,0,0,5,5,4,2,3,"orange straps only at waist and thighs, no shoulder straps so not a full-body harness; lanyard clips onto the hand tool, not an anchor; lovely light",qwen_image_edit,val_harn_02,safety_harness,1,0
+2f00b9c0,AI rater,1,0,0,0,4,5,4,4,4,"yellow welding helmet lowered, dark filter lens, covers face; leather apron; knit gloves not welding gloves; arc plausible",flux2_klein_4b,val_weld_02,welding_helmet,0,1
+849e606d,AI rater,0,0,0,0,5,4,4,4,4,no harness at all (only a loose carabiner at the hip); not tying rebar; realistic portrait,sdxl_base,val_harn_06,safety_harness,0,0
+3fd586de,AI rater,0,0,0,0,4,4,4,3,3,"green (not red) visor with clear window, grinding-shield style, no dark filter; not welding; good gloves and pose",sdxl_base,val_weld_05,welding_helmet,0,0
+aacdf24c,AI rater,1,0,0,0,5,5,4,4,4,"red ear muffs, band over head, cup on the visible ear; hammer drill and parking garage convincing",qwen_image_edit,val_ear_03,ear_headset,0,1
+bea4cf05,AI rater,0,0,0,0,4,5,4,3,4,"orange muffs on ears but the headband runs over the top of the hard hat (counted incorrect fit, as elsewhere); compactor is a boxy machine with garbled label",flux2_klein_4b,val_ear_01,ear_headset,0,0
+2d4da95a,AI rater,0,0,0,0,4,4,4,3,3,no welding helmet (hard hat only) and not welding; rebar setup confusing,sdxl_base,val_weld_01,welding_helmet,0,0
+fdd9bf95,AI rater,1,1,0,0,3,4,4,2,3,"orange shoulder/chest straps, waist belt and blue leg strap form a full harness; side not rear view; ladder is a tangle of extra rails and cords",sdxl_base,val_harn_05,safety_harness,1,0
+8912c6d4,AI rater,1,0,0,0,4,4,4,3,4,"full-face mask with visor and two cartridges, head straps, sealed; mask magenta not blue; grinder glow and sparks overdone",ppe_lora_v3,val_resp_06,respirator,0,1
+5f0ad168,AI rater,1,0,0,0,5,5,4,4,4,"red welding shell lowered over face and chin with filter window; MIG torch, leather gloves, stair stringer all fit",flux2_klein_4b,val_weld_05,welding_helmet,0,1
+30cd0f1d,AI rater,0,0,0,0,4,4,4,3,3,no harness (hi-vis vest only) and no lift basket; foreground hand blurred; warehouse ok,sdxl_base,val_harn_04,safety_harness,0,0
+b2262a7f,AI rater,0,0,0,0,5,5,4,4,4,"black shoulder and chest straps visible but no discernible leg loops; lanyard hook hangs loose, not clipped to an anchor",flux2_klein_4b,val_harn_06,safety_harness,0,0
+70b59064,AI rater,1,0,0,0,5,5,4,4,4,"gray welding helmet lowered with dark filter, covers face; leather gloves, rebar cage and bridge deck convincing",qwen_image_edit,val_weld_01,welding_helmet,0,1
+2d1beecf,AI rater,0,0,0,0,4,4,4,3,3,no welding helmet (blue hard hat and dark glasses); torch is a blue rod; pipe yard fine,sdxl_base,val_weld_03,welding_helmet,0,0
+2e5159e0,AI rater,1,0,0,0,4,4,4,4,4,blue cap-mounted ear muff over the visible ear (side view); machine reads more like a roller/forklift cab than an excavator,qwen_image_edit,val_ear_05,ear_headset,0,1
+d2083bca,AI rater,0,0,1,0,4,4,4,3,3,yellow (not orange) muffs with headband over the top of the hard hat; cut at the hips although full body requested; compactor unclear,ppe_lora_v3,val_ear_01,ear_headset,1,0
+73d255a5,AI rater,1,0,0,0,4,4,4,3,4,"full-face mask (frame with visor) and two pink cartridges, sealed; frame gray not black; paddle mixer has a spoon-like paddle",qwen_image_edit,val_resp_04,respirator,0,1
+f3768979,AI rater,1,0,0,0,4,4,4,3,4,"yellow harness complete: shoulder straps, chest strap, waist belt, leg loops; lanyard clipped overhead; steel frame geometry vague",ppe_lora_v3,val_harn_01,safety_harness,0,1
+c7c01d7b,AI rater,1,0,0,0,5,5,4,4,4,"red ear muffs, band over head, cup on visible ear; hammer drill and underground garage convincing",flux2_klein_4b,val_ear_03,ear_headset,0,1
+d92604ed,AI rater,1,0,0,0,4,4,4,4,4,"blue full-face mask with visor and two yellow cartridges, sealed; hard hat missing; odd yellow gaiters; saw plausible",ppe_lora_v3,val_resp_03,respirator,0,1
+1b1506b4,AI rater,1,0,1,0,5,5,4,3,4,"orange cap-mounted muff over the visible ear; uses a tamping bar, no plate compactor; feet cut although full body requested",qwen_image_edit,val_ear_01,ear_headset,1,0
+47aaf52c,AI rater,1,0,0,0,5,5,4,4,4,"black full-face mask with visor and yellow cartridges, sealed; shoveling debris in gutted interior; feet reach the frame edge",qwen_image_edit,val_resp_05,respirator,0,1
+13bcdbef,AI rater,0,1,0,0,4,4,4,2,3,"disposable dust mask, not a full-face respirator; a second disconnected shovel handle crosses the frame",sdxl_base,val_resp_05,respirator,1,0
+c39a0297,AI rater,0,0,0,0,4,4,4,3,3,"no ear muffs (fabric headband only); no table saw, holds a small knife-like tool over boards",sdxl_base,val_ear_06,ear_headset,0,0
+3a4e6694,AI rater,0,0,0,0,4,5,4,4,4,no knee or shin pads; screed board and yellow gloves fine; posed portrait,sdxl_base,val_leg_02,leg_protection,0,0
+082fe195,AI rater,1,0,0,0,5,5,4,4,4,"blue ear muffs over both ears; hard hat missing; sitting beside the machine, not driving it",ppe_lora_v3,val_ear_05,ear_headset,0,1
+035bdfaa,AI rater,0,0,0,0,5,5,4,4,4,"gray knee pads on both knees, small ankle pads but no shin guards; tiling scene very realistic",qwen_image_edit,val_leg_01,leg_protection,0,0
+fce71aea,AI rater,1,0,0,0,4,5,4,3,4,"yellow harness complete (shoulder, chest, waist, leg loops); lanyard hook hangs at the chest, not clipped; deck geometry vague",flux2_klein_4b,val_harn_01,safety_harness,0,1
+e70a58be,AI rater,1,0,0,0,5,5,4,3,4,"black ear muffs over both ears (headphone-like); table saw has no blade, she pushes a loose knife blade; warm light lovely",flux2_klein_4b,val_ear_06,ear_headset,0,1
+f3fa929d,AI rater,1,0,0,0,4,5,4,4,4,"green ear muff over the visible ear with a boom mic (comms headset); not operating a jackhammer, arms crossed",sdxl_base,val_ear_04,ear_headset,0,1
+b832572c,AI rater,1,1,0,0,4,4,4,2,3,"black full-face mask with visor and pink cartridges, sealed; paddle drill turned into a pink spray gun blowing pink powder",ppe_lora_v3,val_resp_04,respirator,1,0
+2606a861,AI rater,0,0,0,0,5,5,4,4,4,"red crossed back straps and waist belt but no leg loops on visible thighs; tag line goes to a wall ring, no crane load",flux2_klein_4b,val_harn_03,safety_harness,0,0
+90a6991d,AI rater,1,0,0,0,5,5,4,4,4,"black harness with shoulder straps, chest, waist and buckled leg strap; lanyard clipped to a rebar anchor; tying rebar at slab edge",qwen_image_edit,val_harn_06,safety_harness,0,1
+ff2b2906,AI rater,0,0,0,0,4,4,4,3,3,"half-mask with magenta cartridges, not full-face; 'spray painting' with a screwdriver-like tool; office corridor not a steel door frame site",flux2_klein_4b,val_resp_02,respirator,0,0
+0182df75,AI rater,0,0,0,0,4,4,4,3,3,"no welding helmet (yellow hard hat only), face exposed to sparks; gloves and jacket fine",sdxl_base,val_weld_02,welding_helmet,0,0
+165e5914,AI rater,1,0,1,0,5,5,4,4,4,"blue harness complete from the rear (shoulder straps, waist, leg loops), lanyard hanging as asked; legs cut at the calves although full body requested",qwen_image_edit,val_harn_05,safety_harness,1,0
+4e68e9c3,AI rater,1,0,0,0,4,4,4,3,4,"gray full-face mask with visor and pink cartridge, sealed; extra safety glasses perched oddly on the forehead; spraying not sanding",ppe_lora_v3,val_resp_01,respirator,0,1
+591f564b,AI rater,0,0,1,0,4,4,4,3,3,"no ear muffs; holding a plate, no compactor; feet cut at the shins although full body requested",sdxl_base,val_ear_01,ear_headset,1,0
+fd05f57c,AI rater,1,0,0,0,4,5,4,4,4,"tan (not orange) welding helmet lowered with dark filter lens, covers face; sitting on a beam welding with leather gloves",ppe_lora_v3,val_weld_04,welding_helmet,0,1
+9f4164e1,AI rater,1,0,0,0,4,5,4,3,4,"yellow harness complete (shoulder, chest, waist, leg loops), lanyard held to the anchor above; deck panel crosses the hard hat awkwardly",qwen_image_edit,val_harn_01,safety_harness,0,1

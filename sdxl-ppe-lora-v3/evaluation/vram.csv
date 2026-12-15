@@ -1,0 +1,5 @@
+model,baseline_used_mb,peak_used_mb,peak_minus_baseline_mb,nvidia_smi_samples
+sdxl_base,1353,10761,9408,293
+ppe_lora_v3,1351,10733,9382,295
+flux2_klein_4b,1367,19275,17908,680
+qwen_image_edit,1382,23806,22424,3862
