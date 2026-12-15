@@ -95,6 +95,59 @@ On the third LoRA, leg protection straps kept going wrong whenever the worker kn
 were missing or only one leg had them. Keeping leg protection would have meant limiting users to standing,
 actionless prompts. We chose to drop the class and keep prompt freedom for the other four.
 
+## What is in this repository
+
+```
+Freedom_LoRA/
+├── README.md
+├── previews/                          # small images used in this README
+├── freedom-lora-sdxl/                 # LoRA 4: Freedom LoRA (the main one)
+│   ├── README.md                      # dataset, training, ComfyUI and results in detail
+│   ├── dataset/                       # PPE-v4: 160 images + captions
+│   │   ├── helmet/  respirator/  headset/  harness/   # 40 images + 40 .txt captions each
+│   │   └── manifest.csv               # generator, seed, full prompt and caption for every image
+│   ├── training/
+│   │   ├── freedom_lora_config.yaml   # ai-toolkit config
+│   │   ├── loss.csv                   # loss and learning rate at every step
+│   │   ├── training_stats.txt         # time, GPU memory, parameter count
+│   │   └── samples/                   # 7 sample prompts every 250 steps (0-3000) + prompts.txt
+│   ├── comfyui/                       # freedom_lora_sdxl_api.json
+│   ├── images/                        # loss graph, progress grid, dataset overview, pipeline, workflow
+│   ├── results/
+│   │   ├── images/                    # 32 test images (8 per class)
+│   │   └── test_prompts.csv           # the 32 test prompts and seeds
+│   └── evaluation/                    # ratings, VQAScore, MANIQA/MUSIQ, timings, VRAM,
+│       └── scripts/                   #   results table and the Python scripts
+├── comparison/                        # same 32 prompts on SDXL base, FLUX.2 Klein 4B, Qwen-Image-Edit 20B
+│   ├── README.md
+│   ├── images/                        # sdxl_base/  flux2_klein_4b/  qwen_image_edit/ (32 each)
+│   ├── grids/                         # one sheet per class: prompts x models
+│   ├── comfyui/                       # baseline workflows
+│   └── test_prompts.csv
+├── sdxl-ppe-lora-v3/                  # LoRA 3: 5 classes incl. leg protection
+│   ├── README.md
+│   ├── dataset/samples/               # 2 images + captions per class
+│   ├── training/                      # config + loss.csv
+│   ├── comfyui/                       # ComfyUI workflow
+│   ├── images/                        # loss graph
+│   ├── results/                       # 30 test images + prompts
+│   └── evaluation/                    # ratings, metrics and results table
+├── sdxl-ppe-lora-v2/                  # LoRA 2: first SDXL LoRA
+│   ├── README.md
+│   ├── dataset/samples/               # 2 images + captions per class
+│   ├── training/                      # config + loss.csv
+│   ├── comfyui/                       # ComfyUI workflow
+│   ├── images/                        # loss graph, workflow picture
+│   └── results/                       # step3000/  progression/  comfyui/
+└── flux2-klein-ppe-lora-v1/           # LoRA 1: FLUX.2 Klein 4B
+    ├── README.md
+    ├── dataset/samples/               # 2 images + captions per class
+    ├── training/                      # config + loss.csv
+    ├── comfyui/                       # ComfyUI workflow
+    ├── images/                        # loss graph, workflow picture
+    └── results/                       # 10 ComfyUI images + prompts.json
+```
+
 ## Reproducing the pipeline
 
 ### 1. Build the dataset
