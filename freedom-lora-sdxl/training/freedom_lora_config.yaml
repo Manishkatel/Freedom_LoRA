@@ -1,0 +1,133 @@
+job: extension
+config:
+  name: ppe_lora_v4
+  process:
+  - type: diffusion_trainer
+    training_folder: ./output
+    sqlite_db_path: ./aitk_db.db
+    device: cuda
+    trigger_word: null
+    performance_log_every: 10
+    network:
+      type: lora
+      linear: 32
+      linear_alpha: 32
+      conv: 16
+      conv_alpha: 16
+      lokr_full_rank: true
+      lokr_factor: -1
+      network_kwargs:
+        ignore_if_contains: []
+    save:
+      dtype: bf16
+      save_every: 250
+      max_step_saves_to_keep: 4
+      save_format: diffusers
+      push_to_hub: false
+    datasets:
+    - folder_path: ./datasets/ppe_v4_dataset
+      mask_path: null
+      mask_min_value: 0.1
+      default_caption: ''
+      caption_ext: txt
+      caption_dropout_rate: 0.05
+      cache_latents_to_disk: false
+      is_reg: false
+      network_weight: 1
+      resolution:
+      - 512
+      - 768
+      - 1024
+      controls: []
+      shrink_video_to_frames: true
+      num_frames: 1
+      flip_x: false
+      flip_y: false
+      num_repeats: 1
+    train:
+      batch_size: 1
+      bypass_guidance_embedding: false
+      steps: 3000
+      gradient_accumulation: 1
+      train_unet: true
+      train_text_encoder: false
+      gradient_checkpointing: true
+      noise_scheduler: ddpm
+      optimizer: adamw8bit
+      timestep_type: sigmoid
+      content_or_style: balanced
+      optimizer_params:
+        weight_decay: 0.0001
+      unload_text_encoder: false
+      cache_text_embeddings: false
+      lr: 0.0001
+      ema_config:
+        use_ema: false
+        ema_decay: 0.99
+      skip_first_sample: false
+      force_first_sample: false
+      disable_sampling: false
+      dtype: bf16
+      diff_output_preservation: false
+      diff_output_preservation_multiplier: 1
+      diff_output_preservation_class: person
+      switch_boundary_every: 1
+      loss_type: mse
+    logging:
+      log_every: 1
+      use_ui_logger: true
+    model:
+      name_or_path: stabilityai/stable-diffusion-xl-base-1.0
+      quantize: false
+      qtype: qfloat8
+      quantize_te: false
+      qtype_te: qfloat8
+      arch: sdxl
+      low_vram: false
+      model_kwargs: {}
+      compile: false
+    sample:
+      sampler: ddpm
+      sample_every: 250
+      sample_start_step: 0
+      width: 1024
+      height: 1024
+      samples:
+      - prompt: a Black man in his 40s with dark skin, crouching, welding a steel
+          column base plate, wearing a gray zxweldinghelmet with the visor down, navy
+          work jacket and gray pants, leather welding gloves, parking garage under
+          construction, harsh portable work light, three-quarter body shot, side view"
+      - prompt: an East Asian woman in her 30s with light skin, standing, welding
+          a handrail joint, wearing a black zxweldinghelmet with the visor down, tan
+          canvas jacket and jeans, welding gloves and leather sleeves, steel stair
+          tower, overcast daylight, medium shot, three-quarter view
+      - prompt: a Latino man in his 30s with medium skin, standing, spray painting
+          a steel beam, wearing a gray zxrespirator with pink filter cartridges, sealed
+          over the face, white coveralls, safety glasses and work gloves, warehouse
+          interior, bright fluorescent light, medium shot, front view
+      - prompt: a White woman in her 40s with light skin, kneeling, sanding drywall
+          joints, wearing a blue zxrespirator with pink filter cartridges, sealed
+          over the face, gray hoodie and work pants, safety glasses, apartment renovation,
+          soft window light, three-quarter body shot, three-quarter view
+      - prompt: a South Asian man in his 20s with medium brown skin, standing, operating
+          a jackhammer on concrete, wearing a yellow zxearheadset over both ears,
+          orange hi-vis vest and jeans, hard hat and work gloves, city street site,
+          bright midday sun, full body shot, three-quarter view
+      - prompt: a Black woman in her 20s with medium brown skin, standing, bolting
+          a steel beam at height, wearing an orange zxsafetyharness with the lanyard
+          clipped to an anchor, navy work jacket and gray pants, hard hat and work
+          gloves, high-rise steel frame, clear blue sky, full body shot, front view
+      - prompt: a White man in his 30s with light skin, kneeling, installing roof
+          shingles, wearing a red zxsafetyharness with the lanyard clipped to an anchor,
+          gray t-shirt and jeans, hard hat, house roof, golden hour sunlight, full
+          body shot, three-quarter view
+      neg: ''
+      seed: 42
+      walk_seed: true
+      guidance_scale: 6
+      sample_steps: 30
+      num_frames: 1
+      fps: 1
+meta:
+  name: ppe_lora_v4
+  version: '1.0'
