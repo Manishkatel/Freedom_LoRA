@@ -101,7 +101,7 @@ actionless prompts. We chose to drop the class and keep prompt freedom for the o
 Freedom_LoRA/
 ├── README.md
 ├── previews/                          # small images used in this README
-├── presentations/                     # project slide decks, named by date (2026-09-29 to 2026-11-17)
+├── presentations_documents/           # slide decks (named by date), the ASCE conference paper and the travel grant application
 ├── freedom-lora-sdxl/                 # LoRA 4: Freedom LoRA (the main one)
 │   ├── README.md                      # dataset, training, ComfyUI and results in detail
 │   ├── dataset/                       # PPE-v4: 160 images + captions
