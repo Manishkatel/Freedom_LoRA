@@ -284,6 +284,12 @@ rater. Further evaluation is planned, including more prompts and seeds, human ra
 
 The LoRA weights are not included in this repository because of GitHub's 100 MB file limit.
 
+## Paper status
+
+The ASCE conference paper has been cut to a 10-page draft (22 December 2026), which is not in this repository yet.
+The paper in [`presentations_documents/`](presentations_documents) is the earlier 16-page version of 17 December 2026.
+The figures of the 10-page draft are in [`Freedom_LoRA_Figures_v4.pptx`](presentations_documents/Freedom_LoRA_Figures_v4.pptx).
+
 ## Citation
 
 ```bibtex
