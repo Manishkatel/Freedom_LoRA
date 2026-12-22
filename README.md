@@ -95,6 +95,28 @@ On the third LoRA, leg protection straps kept going wrong whenever the worker kn
 were missing or only one leg had them. Keeping leg protection would have meant limiting users to standing,
 actionless prompts. We chose to drop the class and keep prompt freedom for the other four.
 
+## Dataset coverage
+
+A reviewer described each of the 159 rendered PPE-v4 images in a 16-field record of what the image actually shows,
+then gave a verdict: 103 keep, 54 fix and 2 reject. Flawed and missing images were replaced, giving the 160 training
+images. Counted from the review records (Figure 2 of the paper):
+
+| Attribute | Coverage |
+|---|---|
+| Poses | 7 |
+| Work actions | 133 distinct |
+| Clothing | 92 distinct outfits |
+| PPE colour and state | 69 distinct descriptions |
+| Backgrounds | 68 distinct |
+| Lighting | 34 distinct set-ups |
+| Skin tone | 6 groups |
+| Gender | 114 men, 42 women, 3 unclear |
+| Framing | few full-body (11) and close-up (7) shots |
+
+The gender and framing gaps come from the generator. The most common flaws found in review were logos on the gear
+(17), actions that make no sense (15), a face visible through a dark welding lens (8), no torch at the arc (7),
+harness straps in a V at the crotch (7) and a half mask instead of a full-face mask (4).
+
 ## What is in this repository
 
 ```
