@@ -183,6 +183,7 @@ Freedom_LoRA/
 | [`2026-11-03_PPE_LoRA_Training_Problems_and_Solutions.pptx`](presentations_documents/2026-11-03_PPE_LoRA_Training_Problems_and_Solutions.pptx) | Training problems and solutions |
 | [`2026-11-17_LoRA_Training_Results.pptx`](presentations_documents/2026-11-17_LoRA_Training_Results.pptx), [`_v2`](presentations_documents/2026-11-17_LoRA_Training_Results_v2.pptx) | LoRA training results |
 | [`Freedom_LoRA_Figures_v4.pptx`](presentations_documents/Freedom_LoRA_Figures_v4.pptx) | The six figures of the 10-page paper draft as editable slides; Figure 2 is one column chart of the data coverage |
+| [`Concept_Figures_Freedom_LoRA.pptx`](presentations_documents/Concept_Figures_Freedom_LoRA.pptx) | Concept figures for the paper (6 slides): methodology, dataset coverage, kept and rejected images, dataset construction and training, all 32 test images, comparison with the three other models |
 | [`ASCE_Conference_Paper.docx`](presentations_documents/ASCE_Conference_Paper.docx), [`.pdf`](presentations_documents/ASCE_Conference_Paper.pdf) | ASCE conference paper (16-page version of 17 December 2026) |
 | [`JSI_Travel_Grant_Application_Katel_ASC2027.docx`](presentations_documents/JSI_Travel_Grant_Application_Katel_ASC2027.docx) | JSI travel grant application |
 | [`eval_prompts.csv`](presentations_documents/eval_prompts.csv) | The evaluation prompts |
