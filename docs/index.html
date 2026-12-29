@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="title" content="Freedom LoRA - Manish Katel, Mirsalar Kamari">
+  <meta name="description" content="A 92.7M-parameter LoRA for SDXL that draws four kinds of construction safety gear correctly (welding helmets, full-face respirators, ear muffs and safety harnesses) while leaving the worker, pose, task, place, light and camera to the prompt.">
+  <meta name="keywords" content="construction safety, PPE, synthetic data, diffusion models, LoRA, SDXL, safety harness, respirator, welding helmet">
+  <meta name="author" content="Manish Katel, Mirsalar Kamari">
+  <meta name="citation_title" content="Freedom LoRA: A Flexible, Flaw-Bounded, Parameter-Efficient Diffusion Adapter for Construction Safety-Gear Generation">
+  <meta name="citation_author" content="Katel, Manish">
+  <meta name="citation_author" content="Kamari, Mirsalar">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_pdf_url" content="static/pdfs/paper.pdf">
+  <meta name="theme-color" content="#d97706">
+
+  <title>Freedom LoRA - Manish Katel, Mirsalar Kamari</title>
+
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+  <script src="static/js/prompts.js"></script>
+
+  <style>
+    body, .title, .subtitle, button, select { font-family: 'Jost', 'Inter', sans-serif !important; }
+    .content, .content p { font-weight: 300; font-size: 1.05rem; color: #1f2937; }
+    h2.title.is-3 { text-align: left !important; font-size: 2.3rem; font-weight: 600; margin-bottom: 1.2rem; }
+    h2.title.is-3::after { left: 0 !important; transform: none !important; background: #d97706 !important; }
+    .cls-head { font-size: 1.5rem; font-weight: 600; margin: 2rem 0 .3rem; }
+    .cls-intro { color: #4b5563; font-weight: 300; margin-bottom: .8rem; }
+    .stat { text-align: center; padding: 18px 8px; border-radius: 12px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.08); height: 100%; }
+    .stat .num { font-size: 2rem; font-weight: 800; color: #b45309; line-height: 1.1; }
+    .stat .lbl { font-size: .85rem; color: #4b5563; margin-top: 6px; }
+    .fig img { width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; background: #fff; }
+    .fig .caption { font-size: .9rem; color: #4b5563; margin-top: 8px; text-align: left; }
+    .results-carousel .item img { max-height: 600px; width: 100%; object-fit: contain; background: #fff; }
+    table.res { font-size: .88rem; }
+    table.res th, table.res td { text-align: center !important; vertical-align: middle; white-space: nowrap; }
+    table.res td:first-child, table.res th:first-child { text-align: left !important; }
+    table.res tr.grp td { background: #f3f4f6; font-weight: 700; text-align: left !important; }
+    table.res td.best { font-weight: 800; color: #b45309; }
+    table.res .sub td:first-child { padding-left: 1.6em; color: #4b5563; }
+    .teaser-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; display: block; }
+    .teaser-grid .t { font-size: .8rem; color: #4b5563; margin-top: 4px; line-height: 1.25; }
+    .teaser-grid .t b { color: #111827; }
+    .tabs-cls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
+    .tabs-cls button { border: 1px solid #d1d5db; background: #fff; padding: 6px 14px; border-radius: 999px; cursor: pointer; font: inherit; font-size: .9rem; }
+    .tabs-cls button.on { background: #111827; color: #fff; border-color: #111827; }
+    .gal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .gal figure { margin: 0; cursor: pointer; }
+    .gal img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; display: block; }
+    .gal figcaption { font-size: .75rem; color: #4b5563; margin-top: 3px; line-height: 1.25; }
+    .cmp-select { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+    .cmp-select select { font: inherit; padding: 6px 8px; border-radius: 6px; border: 1px solid #d1d5db; max-width: 100%; }
+    .cmp-prompt { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px 14px; font-size: .9rem; color: #374151; margin-bottom: 12px; }
+    .cmp-prompt code { color: #b45309; background: #fef3c7; padding: 0 3px; border-radius: 3px; }
+    .cmp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .cmp-grid .m { text-align: center; font-weight: 700; font-size: .95rem; margin-bottom: 4px; }
+    .cmp-grid .m.ours { color: #b45309; }
+    .cmp-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; display: block; }
+    .cmp-grid .sc { text-align: center; font-size: .85rem; margin-top: 4px; }
+    .cmp-grid .sc b { font-size: 1.05rem; }
+    .cmp-grid .nt { font-size: .75rem; color: #6b7280; text-align: center; line-height: 1.25; }
+    .badge { display: inline-block; font-size: .7rem; padding: 1px 6px; border-radius: 999px; margin-left: 4px; }
+    .badge.ok { background: #dcfce7; color: #166534; }
+    .badge.no { background: #fee2e2; color: #991b1b; }
+    .def-table td, .def-table th { font-size: .9rem; }
+    #lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; flex-direction: column; }
+    #lightbox img { max-width: 92vw; max-height: 78vh; border-radius: 6px; }
+    #lightbox p { color: #e5e7eb; max-width: 900px; font-size: .9rem; margin-top: 10px; text-align: center; }
+    @media (max-width: 768px) { .gal, .cmp-grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">Freedom LoRA: A Flexible, Flaw-Bounded, Parameter-Efficient Diffusion Adapter for Construction Safety-Gear Generation</h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><a href="https://github.com/Manishkatel" target="_blank">Manish Katel</a><sup>1</sup>,</span>
+              <span class="author-block">Mirsalar Kamari, Ph.D.<sup>2</sup></span>
+            </div>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>1</sup>School of Computing Sciences and Computer Engineering,
+                <sup>2</sup>School of Construction and Design<br>University of Southern Mississippi</span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="static/pdfs/paper.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://github.com/Manishkatel/Freedom_LoRA" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-github"></i></span><span>Code &amp; Data</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#compare" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-images"></i></span><span>Compare models</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#results" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-chart-bar"></i></span><span>Results</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Teaser -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <div class="columns is-mobile is-multiline teaser-grid">
+        <div class="column is-3-tablet is-6-mobile"><img src="static/images/freedom_val_weld_04.jpg" alt="Welding helmet: sitting on a steel beam, welding a connection"><div class="t"><b>Welding helmet</b> &middot; sitting on a steel beam, welding a connection</div></div>
+        <div class="column is-3-tablet is-6-mobile"><img src="static/images/freedom_val_resp_02.jpg" alt="Full-face respirator: kneeling, spray painting a door frame"><div class="t"><b>Full-face respirator</b> &middot; kneeling, spray painting a door frame</div></div>
+        <div class="column is-3-tablet is-6-mobile"><img src="static/images/freedom_val_ear_07.jpg" alt="Ear muffs: cutting steel pipe with a chop saw"><div class="t"><b>Ear muffs</b> &middot; cutting steel pipe with a chop saw</div></div>
+        <div class="column is-3-tablet is-6-mobile"><img src="static/images/freedom_val_harn_01.jpg" alt="Safety harness: on a beam, lanyard clipped to an anchor"><div class="t"><b>Safety harness</b> &middot; on a beam, lanyard clipped to an anchor</div></div>
+        <div class="column is-3-tablet is-6-mobile"><img src="static/images/freedom_val_weld_08.jpg" alt="Welding helmet: welding a column splice"><div class="t"><b>Welding helmet</b> &middot; welding a column splice</div></div>
+        <div class="column is-3-tablet is-6-mobile"><img src="static/images/freedom_val_resp_05.jpg" alt="Full-face respirator: bending forward, shoveling debris"><div class="t"><b>Full-face respirator</b> &middot; bending forward, shoveling debris</div></div>
+        <div class="column is-3-tablet is-6-mobile"><img src="static/images/freedom_val_ear_05.jpg" alt="Ear muffs: driving a compact excavator"><div class="t"><b>Ear muffs</b> &middot; driving a compact excavator</div></div>
+        <div class="column is-3-tablet is-6-mobile"><img src="static/images/freedom_val_harn_03.jpg" alt="Safety harness: rear view, guiding a crane load"><div class="t"><b>Safety harness</b> &middot; rear view, guiding a crane load</div></div>
+      </div>
+      <h2 class="subtitle has-text-centered mt-3">
+        One trigger word draws the gear the right way; the worker, pose, task, place, light and camera stay up to the prompt. We call that <b>prompt freedom</b>. All eight images are test prompts never seen in training, drawn once with a fixed seed.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<!-- Abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Publicly available personal protective equipment (PPE) datasets mainly show hard hats and vests and rarely include other commonly used PPE. Large diffusion models produce high-quality images, but they are computationally expensive and often draw PPE incorrectly. We therefore propose Freedom LoRA, a parameter-efficient adapter for SDXL with 92.7 million trainable parameters (2.6% of SDXL), carefully trained on a 160-image dataset. It produces the correct PPE while giving users the freedom to specify every other image element. We evaluated it against SDXL, FLUX.2 Klein 4B and the 20-billion-parameter Qwen-Image-Edit on 32 new prompts, measuring correctness (human review, VQAScore), quality (MANIQA, MUSIQ, human scores) and efficiency. The adapter reached 84.5% PPE correctness (SDXL 27.0%, Klein 55.9%, Qwen 67.4%) and drew fully correct PPE in 59.4% of images. Although less realistic than Klein and Qwen, it improved on SDXL's overall human quality (4.06 vs. 3.69) at the same speed.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Key numbers -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-multiline is-mobile">
+      <div class="column is-half-mobile is-one-fifth-tablet"><div class="stat"><div class="num">84.5%</div><div class="lbl">PPE correctness, vs 27.0% SDXL, 55.9% Klein, 67.4% Qwen</div></div></div>
+      <div class="column is-half-mobile is-one-fifth-tablet"><div class="stat"><div class="num">32 / 32</div><div class="lbl">test images with the right kind of gear</div></div></div>
+      <div class="column is-half-mobile is-one-fifth-tablet"><div class="stat"><div class="num">8 / 8</div><div class="lbl">full-face respirators; the other models drew 0 or 1</div></div></div>
+      <div class="column is-half-mobile is-one-fifth-tablet"><div class="stat"><div class="num">5.0 s</div><div class="lbl">per image at 9.2 GB, the speed of plain SDXL (Qwen: 66.5 s)</div></div></div>
+      <div class="column is-full-mobile is-one-fifth-tablet"><div class="stat"><div class="num">160</div><div class="lbl">training images, all reviewed; 57 flawed ones replaced</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Method -->
+<section class="section hero is-light" id="method">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Method</h2>
+    <div class="content has-text-justified">
+      <p>
+        The method has twelve steps in five phases: (A) choosing the generator, (B) building the dataset, (C) training Freedom LoRA, (D) using it in ComfyUI and (E) testing it against other models. Rejected images send their prompts back to be rewritten, and failures found in evaluation fed the next dataset version, from v1 to v4. Freedom LoRA is the fourth PPE LoRA we trained: leg protection was dropped after LoRA 3, because its straps kept failing whenever the worker knelt or bent over, and keeping it would have meant limiting users to standing poses.
+      </p>
+    </div>
+    <div class="fig">
+      <img src="static/images/fig1.jpg" alt="Methodology: twelve steps in five phases" loading="lazy">
+      <p class="caption"><b>Figure 1.</b> Methodology: twelve steps in five phases, from model testing to evaluation against baseline and strong models. Dashed lines are feedback loops: a rejected image sends its prompt back to be rewritten, and a weak result sends the data back for more curation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- What correct means -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Four items, and what &ldquo;correct&rdquo; means</h2>
+    <div class="content has-text-justified">
+      <p>The four items protect against distinct risks and are missing from hard-hat-and-vest datasets. This table, written from the OSHA standards, is both the request to the generator and the checklist for rejecting images. Each item has its own trigger word.</p>
+    </div>
+    <div class="table-container">
+      <table class="table is-fullwidth is-striped def-table">
+        <thead><tr><th>Class</th><th>Trigger word</th><th>Must show</th><th>Common mistake</th></tr></thead>
+        <tbody>
+          <tr><td><b>Welding helmet</b></td><td><code>zxweldinghelmet</code></td><td>shell over face and chin, dark lens at eye level, side pivots; arc from a torch</td><td>face seen through dark lens; arc from fingertips</td></tr>
+          <tr><td><b>Respirator</b></td><td><code>zxrespirator</code></td><td>full-face visor, rubber seal, two chin cartridges, head straps; clean-shaven seal</td><td>half mask; stubble under the seal</td></tr>
+          <tr><td><b>Ear muffs</b></td><td><code>zxearheadset</code></td><td>cups sealed on both ears; helmet-mounted or neckband with a hard hat</td><td>headband over the hard hat; logo on cup</td></tr>
+          <tr><td><b>Harness</b></td><td><code>zxsafetyharness</code></td><td>chest strap mid-chest, back X with D-ring, a loop round each thigh</td><td>V at the crotch; no D-ring; no chest strap</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Dataset -->
+<section class="section hero is-light" id="dataset">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">PPE-v4: a planned, reviewed and repaired dataset</h2>
+    <div class="content has-text-justified">
+      <p>
+        Each image was planned before it was made. A 160-row shot list sets 13 things per image (item, its colour and state, gender, ethnicity, age, skin tone, pose, action, clothing and extra PPE, background, lighting, framing and camera angle), with 40 rows per item and the people, ages and places spread evenly. Each row became a detailed prompt for Z-Image Turbo (152 words on average). A reviewer then described each of the 159 rendered images in a 16-field record of what it actually shows and gave a verdict: 103 keep, 54 fix and 2 reject.
+      </p>
+      <p>
+        A LoRA learns anything that repeats in its images but not in its captions, so a logo on an ear cup could become part of the gear. All 57 images not marked keep were therefore replaced, with new Z-Image Turbo seeds, then FLUX.2 Klein 4B, then a Qwen-Image-Edit repair of the best near-miss. Acceptance was low (23% for Z-Image Turbo, 10% for Klein), which shows how hard this gear is to generate. Captions are written by a script from each review record in a fixed order and name everything except how the gear is built and worn, with the trigger word inside the PPE phrase, all within SDXL's 75-token limit.
+      </p>
+    </div>
+    <div class="fig mb-5">
+      <img src="static/images/fig2.jpg" alt="Dataset coverage" loading="lazy">
+      <p class="caption"><b>Figure 2.</b> What the 159 reviewed v4 images cover, counted from the review records: 7 poses, 133 actions, 92 outfits, 68 backgrounds, 34 lighting set-ups and six skin-tone groups. Two gaps come from the generator: more men than women (114 to 42) and few full-body (11) and close-up (7) shots.</p>
+    </div>
+    <div class="fig mb-5">
+      <img src="static/images/fig3.jpg" alt="Kept and rejected images" loading="lazy">
+      <p class="caption"><b>Figure 3.</b> Kept and rejected images. Left (green): PPE-v4 training images, two per class, with the attributes recorded by the reviewer; people, poses, places, framing and camera angles change, while how the gear is built stays the same. Right (red): the most obviously distorted reject for each class; none is in the training set.</p>
+    </div>
+    <div class="columns">
+      <div class="column">
+        <h3 class="title is-5">Most common flaws found in review</h3>
+        <table class="table is-fullwidth is-narrow def-table">
+          <tbody>
+            <tr><td>Logo on the gear</td><td>17</td></tr>
+            <tr><td>Action that makes no sense</td><td>15</td></tr>
+            <tr><td>Face visible through a dark welding lens</td><td>8</td></tr>
+            <tr><td>No torch at the arc</td><td>7</td></tr>
+            <tr><td>Harness straps in a V at the crotch</td><td>7</td></tr>
+            <tr><td>Half mask instead of a full-face mask</td><td>4</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="column">
+        <h3 class="title is-5">How the 57 flawed or missing images were replaced</h3>
+        <table class="table is-fullwidth is-narrow def-table">
+          <thead><tr><th>Source</th><th>Accepted</th><th>Tried</th></tr></thead>
+          <tbody>
+            <tr><td>Z-Image Turbo, new seeds</td><td>25</td><td rowspan="2" style="vertical-align:middle">184 (23%)</td></tr>
+            <tr><td>Z-Image Turbo, changed activity</td><td>18</td></tr>
+            <tr><td>FLUX.2 Klein 4B</td><td>6</td><td>58 (10%)</td></tr>
+            <tr><td>Qwen-Image-Edit repair</td><td>8</td><td>24</td></tr>
+            <tr><th>Total replaced</th><th>57</th><th></th></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Training -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Training</h2>
+    <div class="content has-text-justified">
+      <p>
+        Freedom LoRA changes only the SDXL U-Net; the text encoders are left alone, which helps the prompt keep its power. It adds rank-32 updates to the attention, feed-forward, time-embedding and shortcut layers and rank-16 updates to the 3&times;3 convolutions: 92.7 million parameters (about 2.6% of SDXL) in a 177.1 MB file. It keeps the settings of our earlier SDXL LoRA so that any change can be attributed to the data: AdamW 8-bit at 1e-4, 3,000 steps at batch 1, 512&ndash;1024 px buckets and 0.05 caption dropout. Training ran in ai-toolkit on one RTX 4090 (24 GB) in 1.59 hours, with at most 12.9 GB of GPU memory. Checkpoints were judged from sample images, and the final step-3000 checkpoint was kept.
+      </p>
+    </div>
+    <div class="fig">
+      <img src="static/images/fig4.jpg" alt="From shot list to trained adapter" loading="lazy">
+      <p class="caption"><b>Figure 4.</b> From shot list to trained adapter, following one image (helmet_4). (a) A shot-list row becomes a detailed prompt. (b) The first render was rejected (arc from the glove, no torch) and re-rendered. (c) The 160 PPE-v4 images, 40 per class. (d) The caption names everything except how the gear is built; the trigger word sits inside the PPE phrase. (e) Only the LoRA matrices in the SDXL U-Net are trained. (f) Samples of one prompt during training; step 3,000 was kept.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery of all 32 -->
+<section class="section hero is-light" id="gallery">
+  <div class="container">
+    <h2 class="title is-3">Various generated images</h2>
+    <p class="cls-intro">Freedom LoRA on 32 new prompts (8 per item, none copied from a training caption), one image each with a fixed seed. Nothing was re-drawn or selected. Click an image for the full prompt and score.</p>
+    <div id="gal"></div>
+  </div>
+</section>
+
+<!-- Interactive comparison -->
+<section class="section" id="compare">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3">Same prompt, four models</h2>
+    <p class="has-text-centered mb-4" style="color:#4b5563">Freedom LoRA gets the trigger word; the other models get the plain words (for example &ldquo;full-face respirator&rdquo;). Same seed for all. The number under each image is its PPE correctness score (0&ndash;100) from the blind review.</p>
+    <div class="cmp-select">
+      <label for="cmp-sel"><b>Test prompt:</b></label>
+      <select id="cmp-sel"></select>
+      <button class="button is-small is-rounded" id="cmp-prev" aria-label="Previous prompt"><i class="fas fa-chevron-left"></i></button>
+      <button class="button is-small is-rounded" id="cmp-next" aria-label="Next prompt"><i class="fas fa-chevron-right"></i></button>
+    </div>
+    <div class="cmp-prompt" id="cmp-prompt"></div>
+    <div class="cmp-grid" id="cmp-grid"></div>
+  </div>
+</section>
+
+<!-- Results -->
+<section class="section hero is-light" id="results">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Results</h2>
+    <div class="content has-text-justified">
+      <p><b>Freedom LoRA draws the right PPE most often.</b> It drew the right kind of gear in all 32 images and has the highest PPE correctness score, 84.5%. Its lead over SDXL (p &lt; 0.001) and Klein (p = 0.02) is significant; over Qwen it is not (p = 0.54), so on 32 prompts it is at least as good as a model 6 times its size at 13 times its speed. The gap is largest for respirators: asked for a full-face respirator, the other models mostly drew half masks.</p>
+      <p><b>Usable images at SDXL cost.</b> Because of tool defects, its usable rate (43.8%) ties with Klein and is below Qwen (53.1%), but well above SDXL (18.8%, p = 0.02), at 5.0 s and 9.2 GB per image.</p>
+      <p><b>Prompt freedom.</b> Against SDXL without the LoRA, Freedom LoRA follows pose and action better (VQAScore 0.817 vs 0.741, p = 0.02); colour, camera angle, place and light, and framing show no significant change. The one significant loss is the person (0.757 vs 0.797, p = 0.03). The LoRA learned the gear without pulling every image toward one look.</p>
+    </div>
+    <div id="results-carousel" class="carousel results-carousel">
+      <div class="item">
+        <img src="static/images/fig6.jpg" alt="Freedom LoRA and the three other models" loading="lazy"/>
+        <h2 class="subtitle has-text-centered"><b>Figure 6.</b> (a) One test prompt per class on all four models. (b) PPE correctness by class: only Freedom LoRA draws full-face respirators. (c) Fully correct, usable and flawed images, with seconds and peak GPU memory per image.</h2>
+      </div>
+      <div class="item">
+        <img src="static/images/fig5.jpg" alt="All 32 Freedom LoRA test images" loading="lazy"/>
+        <h2 class="subtitle has-text-centered"><b>Figure 5.</b> All 32 SDXL + Freedom LoRA test images, one row per class, with VQAScore and PPE correctness score (bold), MANIQA and MUSIQ under each image.</h2>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Full table -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">All evaluation results</h2>
+    <div class="table-container">
+      <table class="table is-fullwidth is-hoverable res">
+        <thead>
+          <tr><th>Metric</th><th>SDXL Base</th><th>SDXL + Freedom LoRA</th><th>FLUX.2 Klein 4B</th><th>Qwen-Image-Edit 20B</th></tr>
+        </thead>
+        <tbody>
+          <tr class="grp"><td colspan="5">Gear correctness (human review)</td></tr>
+          <tr><td>PPE correctness score (%) &uarr;</td><td>27.0</td><td class="best">84.5</td><td>55.9</td><td>67.4</td></tr>
+          <tr class="sub"><td>Welding helmet</td><td>36.3</td><td>82.5</td><td>55.9</td><td>90.9</td></tr>
+          <tr class="sub"><td>Respirator</td><td>10.9</td><td class="best">88.6</td><td>0.0</td><td>10.6</td></tr>
+          <tr class="sub"><td>Ear muffs</td><td>42.4</td><td>88.6</td><td>90.8</td><td>88.8</td></tr>
+          <tr class="sub"><td>Safety harness</td><td>18.5</td><td>78.1</td><td>76.9</td><td>79.5</td></tr>
+          <tr><td>Fully correct PPE (%) &uarr;</td><td>18.8</td><td class="best">59.4</td><td>46.9</td><td>59.4</td></tr>
+          <tr class="grp"><td colspan="5">Defects and usable images</td></tr>
+          <tr><td>Distortion rate (%) &darr;</td><td>15.6</td><td>25.0</td><td>6.3</td><td>6.3</td></tr>
+          <tr><td>Cropping rate (%) &darr;</td><td>0.0</td><td>3.1</td><td>6.3</td><td>9.4</td></tr>
+          <tr><td>Overall flaw rate (%) &darr;</td><td>15.6</td><td>28.1</td><td>12.5</td><td>15.6</td></tr>
+          <tr><td>Usable image rate (%) &uarr;</td><td>18.8</td><td>43.8</td><td>43.8</td><td>53.1</td></tr>
+          <tr class="grp"><td colspan="5">Prompt match (VQAScore)</td></tr>
+          <tr><td>Overall &uarr;</td><td>0.877</td><td>0.867</td><td>0.912</td><td>0.930</td></tr>
+          <tr class="sub"><td>Person</td><td>0.797</td><td>0.757</td><td>0.770</td><td>0.810</td></tr>
+          <tr class="sub"><td>Pose / action</td><td>0.741</td><td>0.817</td><td>0.885</td><td>0.920</td></tr>
+          <tr class="sub"><td>Place / lighting</td><td>0.828</td><td>0.836</td><td>0.923</td><td>0.935</td></tr>
+          <tr class="sub"><td>Framing</td><td>0.822</td><td>0.793</td><td>0.876</td><td>0.837</td></tr>
+          <tr class="sub"><td>View</td><td>0.728</td><td>0.741</td><td>0.734</td><td>0.724</td></tr>
+          <tr class="sub"><td>PPE colour</td><td>0.616</td><td>0.696</td><td>0.785</td><td>0.797</td></tr>
+          <tr class="grp"><td colspan="5">Image quality</td></tr>
+          <tr><td>MANIQA &uarr;</td><td>0.475</td><td>0.461</td><td>0.475</td><td>0.412</td></tr>
+          <tr><td>MUSIQ &uarr;</td><td>74.26</td><td>75.20</td><td>76.11</td><td>73.25</td></tr>
+          <tr><td>Photorealism (1&ndash;5) &uarr;</td><td>4.62</td><td>4.69</td><td>4.94</td><td>4.97</td></tr>
+          <tr><td>Visual clarity (1&ndash;5) &uarr;</td><td>4.81</td><td>5.00</td><td>5.00</td><td>5.00</td></tr>
+          <tr><td>Anatomical quality (1&ndash;5) &uarr;</td><td>4.50</td><td>4.38</td><td>4.88</td><td>4.94</td></tr>
+          <tr><td>Object integrity (1&ndash;5) &uarr;</td><td>3.47</td><td>3.41</td><td>3.78</td><td>4.00</td></tr>
+          <tr><td>Overall visual quality (1&ndash;5) &uarr;</td><td>3.69</td><td>4.06</td><td>4.25</td><td>4.53</td></tr>
+          <tr class="grp"><td colspan="5">Cost (RTX 4090, 1024 &times; 1024)</td></tr>
+          <tr><td>Inference time (s/image) &darr;</td><td>5.00</td><td>5.02</td><td>11.40</td><td>66.52</td></tr>
+          <tr><td>Throughput (images/hour) &uarr;</td><td>720</td><td>718</td><td>316</td><td>54</td></tr>
+          <tr><td>Peak GPU memory (GB) &darr;</td><td>9.1</td><td>9.2</td><td>17.5</td><td>22.1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:#4b5563;font-size:.9rem">32 images per model, one per prompt, same fixed seed. Freedom LoRA is compared with each model prompt by prompt with a Wilcoxon signed-rank test for scores and an exact McNemar test for yes/no results, at p &lt; 0.05. Usable = all four gear parts right and no flaw.</p>
+  </div>
+</section>
+
+<!-- Limitations -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Where it still fails</h2>
+    <div class="content has-text-justified">
+      <p>The other models fail at <i>knowledge</i>: they do not know what a full-face respirator, a lowered welding helmet or a full-body harness looks like, and draw something more familiar. Freedom LoRA fails at <i>drawing</i>: the gear is the right type and usually complete, but tools merge or double, a known SDXL weakness. It has the highest flaw rate (28.1%, mostly broken or merged tools) and is less realistic than Klein and Qwen. Its most common misses are small: welders with the helmet down but no arc, harness lanyards hanging instead of clipped, and ear muffs in the wrong colour.</p>
+      <p>The test is small and in-domain (32 prompts, one seed, one worker per image). Future work: a standard expert rubric, more prompts and seeds, a direct comparison with the earlier LoRA and with text-to-image Qwen-Image, multi-worker scenes, leg protection, and training a PPE detector on these images and testing it on real site photos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Paper PDF -->
+<section class="hero is-small">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title">Paper</h2>
+      <iframe src="static/pdfs/paper.pdf" width="100%" height="800"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- BibTeX -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <div class="bibtex-header">
+      <h2 class="title">BibTeX</h2>
+      <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+        <i class="fas fa-copy"></i>
+        <span class="copy-text">Copy</span>
+      </button>
+    </div>
+    <pre id="bibtex-code"><code>@misc{katel2026freedomlora,
+  title        = {Freedom LoRA: A Flexible, Flaw-Bounded, Parameter-Efficient Diffusion Adapter for Construction Safety-Gear Generation},
+  author       = {Katel, Manish and Kamari, Mirsalar},
+  year         = {2026},
+  howpublished = {\url{https://github.com/Manishkatel/Freedom_LoRA}}
+}</code></pre>
+    <p style="color:#6b7280;font-size:.85rem">All images on this page, including the training dataset, were generated by AI. None of the people shown are real.</p>
+  </div>
+</section>
+  </main>
+
+  <div id="lightbox" onclick="this.style.display='none'"><img alt=""><p></p></div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  var P = window.PROMPTS || [];
+  var CLS = [['all','All 32'],['welding_helmet','Welding helmet'],['respirator','Respirator'],['ear_headset','Ear muffs'],['safety_harness','Safety harness']];
+  var clsName = {}; CLS.forEach(function (c) { clsName[c[0]] = c[1]; });
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function hl(s) { return esc(s).replace(/(zx[a-z]+)/g, '<code>$1</code>'); }
+  function short(p) { var a = p.prompt.split(', '); return a.slice(1, 3).join(', '); }
+
+  // gallery: one block per class
+  var gal = document.getElementById('gal');
+  var INTRO = {
+    welding_helmet: 'Shell over face and chin, dark lens at eye level, and the arc coming from a torch, across kneeling, crouching, sitting and standing welders.',
+    respirator: 'A sealed full-face mask with two chin cartridges. Asked for the same thing, SDXL, Klein and Qwen drew a half mask in nearly every image.',
+    ear_headset: 'Cups sealed over both ears, worn with a hard hat, while running saws, compactors and excavators.',
+    safety_harness: 'Chest strap, back D-ring and a loop round each thigh, on beams, ladders, roofs and lifts.'
+  };
+  gal.innerHTML = CLS.slice(1).map(function (c) {
+    return '<div class="cls-head">' + c[1] + '</div><p class="cls-intro">' + INTRO[c[0]] + '</p><div class="gal">' +
+      P.filter(function (p) { return p.cls === c[0]; }).map(function (p) {
+        var r = p.r.freedom || {};
+        return '<figure data-id="' + p.id + '"><img loading="lazy" src="static/images/freedom_' + p.id + '.jpg" alt="' + esc(short(p)) + '">' +
+          '<figcaption>' + esc(short(p)) + ' &middot; PPE <b>' + (r.s != null ? r.s : '') + '</b>' +
+          (r.u ? '<span class="badge ok">usable</span>' : '<span class="badge no">flawed or incomplete</span>') + '</figcaption></figure>';
+      }).join('') + '</div>';
+  }).join('');
+  gal.addEventListener('click', function (e) {
+    var f = e.target.closest('figure'); if (!f) return;
+    var p = P.filter(function (x) { return x.id === f.dataset.id; })[0], r = p.r.freedom || {};
+    var lb = document.getElementById('lightbox');
+    lb.querySelector('img').src = 'static/images/freedom_' + p.id + '.jpg';
+    lb.querySelector('p').innerHTML = '<b>' + esc(clsName[p.cls]) + '</b> &middot; PPE score <b>' + r.s + '</b><br>' + hl(p.prompt) + (r.n ? '<br><i>Reviewer: ' + esc(r.n) + '</i>' : '');
+    lb.style.display = 'flex';
+  });
+
+  // comparison
+  var sel = document.getElementById('cmp-sel');
+  P.forEach(function (p, i) { var o = document.createElement('option'); o.value = i; o.textContent = clsName[p.cls] + ' ' + p.id.slice(-2) + ': ' + short(p); sel.appendChild(o); });
+  var M = [['sdxl','SDXL Base'],['freedom','Freedom LoRA'],['klein','FLUX.2 Klein 4B'],['qwen','Qwen-Image-Edit 20B']];
+  function showCmp(i) {
+    sel.value = i; var p = P[i];
+    document.getElementById('cmp-prompt').innerHTML = hl(p.prompt);
+    document.getElementById('cmp-grid').innerHTML = M.map(function (m) {
+      var r = p.r[m[0]] || {};
+      return '<div><div class="m' + (m[0] === 'freedom' ? ' ours' : '') + '">' + m[1] + '</div>' +
+        '<img loading="lazy" src="static/images/' + m[0] + '_' + p.id + '.jpg" alt="' + m[1] + '">' +
+        '<div class="sc">PPE <b>' + (r.s != null ? r.s : '&ndash;') + '</b>' + (r.u ? '<span class="badge ok">usable</span>' : '<span class="badge no">not usable</span>') + '</div>' +
+        '<div class="nt">' + esc(r.n || '') + '</div></div>';
+    }).join('');
+  }
+  sel.onchange = function () { showCmp(+sel.value); };
+  document.getElementById('cmp-prev').onclick = function () { showCmp((+sel.value + P.length - 1) % P.length); };
+  document.getElementById('cmp-next').onclick = function () { showCmp((+sel.value + 1) % P.length); };
+  var start = 0; P.forEach(function (p, i) { if (p.id === 'val_resp_02') start = i; });
+  showCmp(start);
+})();
+</script>
+</body>
+</html>
